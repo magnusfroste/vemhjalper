@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--papper);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:none}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+
+.hud{position:fixed;top:0;left:0;right:0;z-index:5;padding:8px 12px 0 calc(92px + env(safe-area-inset-left));pointer-events:none}
+.hud-rad{display:flex;gap:10px;align-items:center;font-weight:700;font-size:clamp(15px,2.1vh,19px)}
+.hud-niva,.hud-upg,.hud-stjarnor{background:var(--kort);border:2px solid var(--ljus);border-radius:999px;padding:4px 12px;min-height:34px;display:inline-flex;align-items:center}
+.hud-stjarnor{color:#8a6a12;background:#fdf3d6;border-color:#f0d894}
+.hud-knapp{margin-left:auto;pointer-events:auto;min-width:48px;min-height:48px;border-radius:14px;border:2px solid var(--ljus);background:var(--kort);font-size:22px;line-height:1}
+
+#spela{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:62px 12px 8px calc(12px + env(safe-area-inset-left))}
+.fragrad{margin:0 0 4px;text-align:center;font-size:clamp(17px,2.7vh,24px);font-weight:700;max-width:40em;min-height:2.2em}
+.scen{flex:0 1 auto;min-height:0;width:100%;max-width:760px;display:flex;align-items:center;justify-content:center;padding:2px 4px}
+.scen svg{width:100%;height:auto;max-height:34vh;display:block}
+.val{flex:1;min-height:0;width:100%;max-width:900px;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2.4vw,24px);padding:4px}
+.val-kort{position:relative;flex:0 1 30%;max-width:250px;min-width:88px;border:3px solid var(--ljus);border-radius:18px;background:var(--kort);padding:8px 6px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 3px 0 #d9cdb2;min-height:44px}
+.val-kort svg{width:100%;height:auto;max-height:20vh;display:block}
+.val-kort .namn{font-weight:700;font-size:clamp(14px,2.1vh,19px);line-height:1.1;text-align:center}
+.val-kort.vald{border-color:var(--stjarna)}
+.val-kort.ratt{border-color:#2f8a52;background:#eef7ef;box-shadow:0 0 0 4px #bfe3c9,0 3px 0 #d9cdb2}
+.val-kort.puls{animation:puls 1s ease-in-out infinite}
+@keyframes puls{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+.forklaring{margin:6px 0 0;text-align:center;font-size:clamp(15px,2.3vh,20px);background:#fdf3d6;border:2px solid #f0d894;border-radius:14px;padding:7px 14px;max-width:44em}
+.nastarad{height:58px;display:flex;align-items:center;justify-content:center}
+.nasta,.play{min-height:56px;min-width:180px;border-radius:16px;border:none;background:var(--accent);color:#fff;font-size:clamp(18px,2.6vh,22px);font-weight:700;padding:10px 26px;box-shadow:0 3px 0 var(--mork)}
+.nasta:active,.play:active{transform:translateY(2px);box-shadow:0 1px 0 var(--mork)}
+
+.skarm{position:fixed;inset:0;z-index:20;background:var(--papper);display:grid;place-items:center;padding:24px}
+.start-lada{max-width:34em;text-align:center}
+.start-lada h1{margin:0 0 8px;font-size:clamp(28px,6vh,44px);color:var(--mork)}
+.start-lada h2{margin:0 0 8px;font-size:clamp(24px,5vh,36px);color:var(--mork)}
+.underrubrik{margin:0 0 20px;font-size:clamp(16px,2.6vh,20px);line-height:1.45}
+.vuxen{margin-top:22px;text-align:left;font-size:14px;line-height:1.5;color:#3d4b54}
+.vuxen summary{font-weight:700;cursor:pointer;font-size:15px}
+.vuxen p{margin:8px 0}
+.lgr22{background:#eef3f6;border-left:4px solid var(--accent);padding:8px 10px;border-radius:8px}
+.version{color:#6b7a84;font-size:12px}
+.slutstjarnor{font-size:clamp(22px,4vh,30px);font-weight:800;color:#8a6a12}
+
+@media (prefers-reduced-motion:reduce){
+  .val-kort.puls{animation:none}
+  .nasta:active,.play:active{transform:none}
+}
+@media (max-width:560px){
+  .val{gap:5px}
+  .val-kort{border-width:2px;border-radius:13px;padding:5px 4px}
+  .val-kort .namn{font-size:13px}
+  .scen svg{max-height:26vh}
+}
+@media (max-width:520px){
+  .hud{padding-left:calc(84px + env(safe-area-inset-left))}
+  .hud-rad{gap:6px;font-size:14px}
+  .hud-niva,.hud-upg,.hud-stjarnor{padding:3px 9px;min-height:30px}
+  #spela{padding-top:56px}
+}
+@media (max-height:520px){
+  .fragrad{font-size:16px;min-height:0}
+  .scen svg{max-height:24vh}
+  .val-kort svg{max-height:16vh}
+  .nastarad{height:48px}
+}
